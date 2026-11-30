@@ -1,0 +1,563 @@
+/* ==========================================================================
+   Variables & Global Resets
+   ========================================================================== */
+:root {
+    --color-white: hsl(0, 0%, 100%);
+    --color-shadow: rgba(0, 0, 0, 0.15);
+
+    /* Primary */
+    --Navy-intro-and-email: hsl(217, 28%, 15%);
+    --Navy-main-background: hsl(218, 28%, 13%);
+    --Navy-footer-background: hsl(216, 53%, 9%);
+    --text-footer-color: hsl(0, 0%, 79%);
+    --Navy-reviewCard-background: hsl(219, 30%, 18%);
+
+    /* Accent */
+    --Teal-color: hsl(176, 68%, 64%);
+    --Cyan-color: hsl(198, 60%, 50%);
+    --Red-error-color: hsl(0, 100%, 63%);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-size: 0.875rem;
+    font-family: "Open Sans", sans-serif;
+    color: var(--color-white);
+    background-color: var(--Navy-intro-and-email);
+}
+
+h1 {
+    font-family: "Raleway", sans-serif;
+}
+
+ul,
+li {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ==========================================================================
+   Menu bar
+   ========================================================================== */
+.menu-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 3rem;
+    padding: 2rem 1rem;
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    background-color: hsl(217, 28%, 15%, 0.1);
+    transition: background-color 0.25s ease;
+}
+
+.menu {
+    display: flex;
+    gap: 3rem;
+    font-family: "Raleway", sans-serif;
+}
+
+.menu-items {
+    cursor: pointer;
+    transition: font-weight 0.2s ease, text-decoration 0.2s ease;
+}
+
+.menu-items:hover {
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+#features,
+#reviews,
+#description3 {
+    scroll-margin-top: 2rem;
+}
+
+
+
+/* ==========================================================================
+   main content
+   ========================================================================== */
+
+/* ---------------Intro section-------------------- */
+.intro-sec {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    margin: 1rem;
+    margin: 1rem auto;
+    text-align: center;
+}
+
+.illustration {
+    width: 80%;
+    margin-bottom: 1rem;
+}
+
+.heading {
+    line-height: 1.4;
+    margin: 0 auto;
+    max-width: 32rem;
+    font-size: 2.5rem;
+}
+
+.text {
+    font-size: 1.25rem;
+    font-weight: 400;
+    margin: 1rem auto;
+    max-width: 26rem;
+}
+
+.button {
+    border: none;
+    border-radius: 1.5625rem;
+    padding: 0.9375rem 5.9375rem;
+    background: linear-gradient(to right, var(--Teal-color), var(--Cyan-color));
+    color: var(--color-white);
+    font-weight: 600;
+    font-family: "Raleway", sans-serif;
+    cursor: pointer;
+    margin-top: 1rem;
+}
+
+.button:hover {
+    background: var(--Teal-color);
+}
+
+/* ------------------------------curvy background image---------------------- */
+.bg-curvy-desktop {
+    display: none;
+}
+
+.bg-curvy-mobile {
+    display: block;
+    position: absolute;
+    top: 53rem;
+    left: 0;
+    width: 100%;
+    z-index: -1;
+}
+
+.dark-container {
+    background-color: var(--Navy-main-background);
+    margin-top: 9.375rem;
+    /* pending */
+}
+
+/* ------------------fylo feature section--------------------- */
+.features-section {
+    display: flex;
+    flex-direction: column;
+}
+
+.features-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+    justify-content: center;
+    max-width: 22.5rem;
+    margin: 0 auto 3rem auto;
+    text-align: center;
+}
+
+.features-card p {
+    font-size: 1rem;
+}
+
+/* ----------------------how fylo works--------------------- */
+.Description2 {
+    display: flex;
+    flex-direction: column;
+    margin: 5rem;
+}
+
+.Description2 .illustration {
+    width: 100%;
+}
+
+.Description2 .desc2-content>.heading {
+    font-size: 1.8rem;
+}
+
+.Description2 .desc2-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    margin-left: 0;
+}
+
+.Description2 .desc2-content>p {
+    font-size: 0.875rem;
+    margin: 1rem auto 0 0;
+}
+
+.desc2-link {
+    display: flex;
+    gap: 0.4rem;
+    align-items: center;
+    justify-content: center;
+    color: var(--Teal-color);
+    padding-bottom: 0.3125rem;
+    margin-top: 1rem;
+    border-bottom: 0.0625rem solid;
+    transition: color 0.3s ease;
+}
+
+.Description2 .desc2-content .desc2-link:hover {
+    color: var(--color-white);
+}
+
+.desc2-link .default-icon,
+.Description2 .desc2-content .desc2-link:hover .white-icon {
+    display: inline-block;
+}
+
+.desc2-link .white-icon,
+.Description2 .desc2-content .desc2-link:hover .default-icon {
+    display: none;
+}
+
+/* ------------------review container------------------------------- */
+.quot-review-container {
+    position: relative;
+    z-index: 0;
+}
+
+.bg-quotes {
+    display: block;
+    position: relative;
+    top: 3.7rem;
+    left: 6.5rem;
+    z-index: -1;
+}
+
+.review-container {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    margin: 3rem 7rem;
+}
+
+.review-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-height: 25vh;
+    text-align: left;
+    padding: 1.875rem 1.25rem 1.25rem 1.25rem;
+    border-radius: 0.3125rem;
+    background-color: var(--Navy-reviewCard-background);
+    box-shadow: 0.625rem 0.3125rem 0.4375rem var(--Navy-intro-and-email);
+    /* z-index: 2; */
+}
+
+.user-info {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.name-role {
+    font-size: 0.7rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.profile-img {
+    width: 12%;
+    border-radius: 50%;
+    border: 0.0625rem solid var(--Navy-main-background);
+}
+
+/* ------------------------------sign up container---------------------------- */
+.Description3 {
+    position: relative;
+    top: 7rem;
+    width: 90%;
+    align-self: center;
+    padding: 1rem 0 2rem;
+    border-radius: 0.4rem;
+    background-color: var(--Navy-intro-and-email);
+    box-shadow: 0 0 0.5rem var(--color-shadow);
+    z-index: 2;
+}
+
+.Description3 p {
+    font-size: 1.3rem;
+}
+
+.Description3 .email-button-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+}
+
+.Description3 .email-conatainer {
+    display: flex;
+    flex-direction: column;
+    align-items: self-start;
+}
+
+.Description3 .email-input {
+    width: 27rem;
+    padding: 0.9375rem 1.875rem;
+    border-radius: 1.5625rem;
+    border: none;
+}
+
+.Description3 .email-input::placeholder {
+    color: hsl(218, 10%, 79%);
+    opacity: 1;
+}
+
+
+.Description3 .validate-label {
+    display: block;
+    color: var(--Red-error-color);
+    margin-top: 0.3rem;
+    padding-left: 1.5rem;
+}
+
+.Description3 .button {
+    width: 27rem;
+    padding: 0.9375rem 1.875rem;
+    margin-top: 0;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.footer-container {
+    padding-top: 12rem;
+    background-color: var(--Navy-footer-background);
+    margin-top: -1rem;
+}
+
+.fylo-footer-container {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 0 3rem 2rem 5rem;
+    font-size: 1.7rem;
+    margin-bottom: 1rem;
+    transition: font-weight 0.3s ease;
+}
+
+.location-container {
+    display: flex;
+    gap: 1.5rem;
+    align-items: first baseline;
+    margin-top: 1rem;
+    cursor: pointer;
+}
+
+
+.contact-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 4.5rem;
+}
+
+.contact-info {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    cursor: pointer;
+}
+
+.tag-options {
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+    margin: 4rem auto 0 0;
+}
+
+.tags {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    cursor: pointer;
+}
+
+.location-container p:hover,
+.contact-info:hover,
+.tags p:hover {
+    font-weight: 700;
+}
+
+.social-icons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 4rem;
+}
+
+.social-icons svg {
+    width: 2rem;
+    /* Fixed size keeps the circle perfectly round */
+    height: 2rem;
+    padding: 0.3125rem;
+    border: 0.0938rem solid var(--color-white);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+}
+
+/* Make the initial path color match your white theme */
+.social-icons svg path {
+    fill: var(--color-white);
+    transition: fill 0.2s ease;
+}
+
+/* Hover effects */
+.social-icons svg:hover {
+    border-color: var(--Teal-color);
+}
+
+.social-icons svg:hover path {
+    fill: var(--Teal-color);
+}
+
+
+/* copyright */
+.attribution {
+    font-size: 0.6875rem;
+    text-align: center;
+    color: hsl(0, 1%, 72%);
+}
+
+.attribution a {
+    color: var(--color-white);
+}
+
+@media (min-width: 48rem) {
+
+    .illustration {
+        width: 40%;
+        margin-bottom: 0;
+    }
+
+    .heading {
+        font-size: 2.7rem;
+        max-width: 50rem;
+    }
+
+    .text {
+        max-width: 37rem;
+    }
+
+    .bg-curvy-mobile {
+        display: none;
+    }
+
+    .bg-curvy-desktop {
+        display: block;
+        position: absolute;
+        top: 41.1rem;
+        left: 0;
+        width: 100%;
+        z-index: -1;
+    }
+
+    .features-section {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .features-card {
+        max-width: 27.5rem;
+    }
+
+    .Description2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .Description2 .desc2-content>.heading {
+        font-size: 2.7rem;
+    }
+
+    .Description2 .desc2-content {
+        margin-left: 3rem;
+    }
+
+    .Description2 .desc2-content>p {
+        margin: 1rem auto;
+    }
+
+    .desc2-link {
+        margin-top: 0;
+    }
+
+    .review-container {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .Description3 {
+        width: 60%;
+    }
+
+    .Description3 p {
+        font-size: 0.8rem;
+    }
+
+    .Description3 .email-button-container {
+        display: flex;
+        flex-direction: row;
+        align-items: self-start;
+        justify-content: space-between;
+    }
+
+    .Description3 .button {
+        width: 12rem;
+    }
+
+    .dark-container {
+        margin-top: 11.875rem;
+    }
+
+    .fylo-footer-container {
+        display: grid;
+        grid-template-columns: 2fr 1fr 2fr 1fr;
+    }
+
+    .fylo-footer-container {
+        font-size: 0.85rem;
+    }
+
+    .tag-options {
+        flex-direction: row;
+        margin: 4rem 2rem 0 6rem;
+    }
+
+    .social-icons {
+        display: flex;
+        gap: 1rem;
+        margin-top: 4rem;
+    }
+}
